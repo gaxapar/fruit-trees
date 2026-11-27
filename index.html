@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Պտղատու ծառեր</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@600;800&family=Noto+Sans+Armenian:wght@400;500;600&family=Noto+Sans:wght@400;500;600&family=Noto+Serif:ital,wght@1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Лист гербария: белая бумага, тушь, этикетка с фактами; рисунок дерева — главный акцент. */
+:root{
+  --paper:#ffffff; --ink:#1d2620; --soft:#5c665f; --rule:#dcd9cf; --accent:#3d6b3a;
+  --display:"Noto Serif Armenian","Noto Serif",Georgia,serif;
+  --body:"Noto Sans Armenian","Noto Sans",system-ui,-apple-system,sans-serif;
+  --latin:"Noto Serif",Georgia,serif;
+  --label:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0)) env(safe-area-inset-bottom,0) max(16px,env(safe-area-inset-left,0))}
+.wrap{max-width:720px;margin:0 auto;padding:10px 0 44px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+.mast{text-align:center;padding:22px 0 22px}
+.mast h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,9vw,46px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.mast p{font-family:var(--label);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:10px 0 0}
+.orchard{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:18px 0 6px;border-bottom:1px solid var(--rule)}
+.orchard a{display:flex;flex-direction:column;align-items:center;text-decoration:none;padding-bottom:10px}
+.orchard svg{width:100%;height:auto;display:block}
+.orchard b{font-family:var(--display);font-weight:600;font-size:15px;line-height:1.2;color:var(--c);margin-top:2px;text-align:center}
+.lead{color:var(--soft);font-size:15px;text-align:center;margin:14px auto 18px;max-width:34ch}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--paper)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card .tx{padding:10px 12px 12px;border-top:3px solid var(--c)}
+.card b{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.2;display:block}
+.card i{font-family:var(--latin);color:var(--soft);font-size:13px;display:block}
+
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.back{font-size:15px;text-decoration:none;color:var(--ink);padding:8px 8px 8px 0;min-height:44px;display:inline-flex;align-items:center}
+.tabs{display:flex;margin-left:auto;border:1px solid var(--rule);border-radius:999px;padding:3px}
+.tabs button{font:500 13px var(--label);letter-spacing:.06em;border:0;background:transparent;color:var(--soft);border-radius:999px;min-width:44px;min-height:36px;padding:0 12px;cursor:pointer}
+.tabs button.on{background:var(--accent);color:#fff}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:2px 1px 0}
+.plate{padding:8px 0 2px}
+.name{font-family:var(--display);font-weight:800;font-size:clamp(34px,10vw,48px);line-height:1.02;margin:0 0 6px;color:var(--accent);text-wrap:balance;overflow-wrap:anywhere}
+.lat{font-family:var(--latin);font-style:italic;color:var(--ink);font-size:17px;margin:0 0 10px}
+.label{margin:14px 0 18px;border:1px solid var(--ink);font-family:var(--label);font-size:12.5px;line-height:1.4}
+.label .row{display:grid;grid-template-columns:repeat(3,1fr)}
+.label .row>div{padding:8px 10px;border-right:1px solid var(--rule)}
+.label .row>div:last-child{border-right:0}
+.label .fam{padding:7px 10px;border-bottom:1px solid var(--rule)}
+.label small{display:block;color:var(--soft);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.label strong{font-weight:500;font-size:13.5px;color:var(--ink)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}
+figure{margin:0}
+figure img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:6px}
+figcaption{font-family:var(--label);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-top:5px}
+.text p{margin:0 0 12px;max-width:62ch}
+.text p:first-child{font-size:19px;line-height:1.5}
+.dots{display:flex;justify-content:center;gap:8px;margin:16px 0 4px}
+.dots span{width:7px;height:7px;border-radius:999px;background:var(--rule);transition:width .2s,background .2s}
+.dots span.on{width:20px;background:var(--accent)}
+.swipe{text-align:center;color:var(--soft);font-size:13px;margin:4px 0 0}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.next a{text-decoration:none;border-top:1px solid var(--ink);padding:10px 0;min-height:44px;font-family:var(--display);font-weight:600;font-size:17px}
+.next a.r{text-align:right}
+.cal{margin:6px 0 4px}
+.cal-all{margin:22px 0 26px;padding:14px 0 10px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.cal-one{border-top:1px solid var(--rule);padding:10px 10px 8px}
+.cal-row{display:grid;grid-template-columns:92px repeat(12,1fr);align-items:center;column-gap:2px;min-height:30px;position:relative}
+.cal-one .cal-row{grid-template-columns:0 repeat(12,1fr);min-height:22px}
+.cal-head span{font-family:var(--label);font-size:10px;color:var(--soft);text-align:center;letter-spacing:.02em}
+.cal-row>a,.cal-row>span:first-child{grid-column:1;font-family:var(--display);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-all .cal-row:not(.cal-head){border-top:1px dashed var(--rule)}
+.bar{grid-row:1;height:12px;border-radius:999px;transform-origin:left center;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d) + 250ms)}
+.bar.bloom{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,#fff) 0 3px,#fff 3px 6px);box-shadow:inset 0 0 0 1.5px var(--c)}
+.bar.crop{background:var(--c);height:12px}
+.cal-leg{display:flex;gap:18px;justify-content:flex-end;font-family:var(--label);font-size:11px;color:var(--soft);margin-top:8px}
+.cal-leg span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:18px;height:9px;border-radius:999px}
+.sw.bloom{background:repeating-linear-gradient(135deg,#e7e9e4 0 3px,#fff 3px 6px);box-shadow:inset 0 0 0 1.5px var(--c)}
+.sw.crop{background:var(--c)}
+@keyframes grow{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
+/* появление: фото открываются шторкой, текст поднимается по очереди */
+.pics figure{animation:reveal .9s cubic-bezier(.2,.8,.2,1) both}
+.pics figure+figure{animation-delay:.12s}
+@keyframes reveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.text p{animation:rise .6s ease-out both}
+.text p:nth-child(2){animation-delay:.05s}.text p:nth-child(3){animation-delay:.1s}.text p:nth-child(4){animation-delay:.15s}
+.text p:nth-child(5){animation-delay:.2s}.text p:nth-child(6){animation-delay:.25s}.text p:nth-child(7){animation-delay:.3s}.text p:nth-child(8){animation-delay:.35s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{animation:rise .6s ease-out both}.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}
+@media (max-width:380px){.cal-row{grid-template-columns:78px repeat(12,1fr)}.cal-row>a{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.bar,.pics figure,.text p,.card{animation:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="data.js"></script>
+<script>
+const LANGS=[["hy","ՀԱՅ"],["en","EN"],["fr","FR"]];
+const L={
+  hy:{fam:"Ընտանիք",h:"Բարձրություն",b:"Ծաղկում",r:"Բերք",m:"մ",tree:"Ծառը",fruit:"Պտուղը",swipe:"Սահեցրեք ձախ՝ English, Français",famv:"Վարդազգիներ"},
+  en:{fam:"Family",h:"Height",b:"Blooms",r:"Harvest",m:"m",tree:"Tree",fruit:"Fruit",swipe:"Swipe: ← Հայերեն · Français →",famv:"Rose family"},
+  fr:{fam:"Famille",h:"Hauteur",b:"Floraison",r:"Récolte",m:"m",tree:"Arbre",fruit:"Fruit",swipe:"Glissez : ← English, Հայերեն",famv:"Rosacées"}
+};
+const MON={hy:["Հնվ","Փտր","Մրտ","Ապր","Մյս","Հնս","Հլս","Օգս","Սեպ","Հոկ","Նոյ","Դեկ"],en:"JFMAMJJASOND".split(""),fr:"JFMAMJJASOND".split("")};
+const LEG={hy:["Ծաղկում","Բերք"],en:["Blooms","Harvest"],fr:["Floraison","Récolte"]};
+function bar(t,[a,b],kind,i){return `<span class="bar ${kind}" style="--c:${t.color};grid-column:${a+1}/${b+2};--d:${i*90}ms"></span>`}
+function calendar(k,all,one){
+  const list=all?TREES:[one];
+  const head=`<div class="cal-row cal-head"><span></span>${MON[k].map(m=>`<span>${m}</span>`).join("")}</div>`;
+  const rows=list.map((t,i)=>{const lab=all?`<a href="#${t.id}" style="color:${t.color}">${t.name[k]}</a>`:"<span></span>";
+    return `<div class="cal-row">${lab}${bar(t,t.bm,"bloom",i*2)}${bar(t,t.hm,"crop",i*2+1)}</div>`}).join("");
+  return `<div class="cal ${all?"cal-all":"cal-one"}" aria-label="${LEG[k].join(" / ")}">${head}${rows}
+   <div class="cal-leg"><span><i class="sw bloom" style="--c:${list.length>1?"#5c665f":one.color}"></i>${LEG[k][0]}</span><span><i class="sw crop" style="--c:${list.length>1?"#5c665f":one.color}"></i>${LEG[k][1]}</span></div></div>`;
+}
+const app=document.getElementById("app");
+function home(){
+  document.title="Պտղատու ծառեր";
+  document.documentElement.style.setProperty("--accent","#3d6b3a");
+  app.innerHTML=`<header class="mast"><h1>Պտղատու ծառեր</h1><p>Fruit trees · Arbres fruitiers</p></header>
+  <div class="list">${TREES.map(t=>`<a class="card" href="#${t.id}" style="--c:${t.color}"><img src="${t.fruit}" alt="${t.name.hy}" loading="lazy"><div class="tx"><b>${t.name.hy}</b><i>${t.lat}</i></div></a>`).join("")}</div>`;
+  scrollTo(0,0);
+}
+function tree(t){
+  const i0=TREES.indexOf(t),prev=TREES[(i0+3)%4],nxt=TREES[(i0+1)%4];
+  document.title=t.name.hy+" · "+t.lat;
+  document.documentElement.style.setProperty("--accent",t.color);
+  app.innerHTML=`<div class="top"><a class="back" href="#">← Բոլոր ծառերը</a><div class="tabs" role="tablist">${LANGS.map(([k,l],i)=>`<button data-i="${i}" type="button" role="tab">${l}</button>`).join("")}</div></div>
+  <div class="slides" id="sl">${LANGS.map(([k])=>{const x=L[k];return `<section class="slide" lang="${k}">
+     <div class="plate"><h2 class="name">${t.name[k]}</h2><p class="lat">${t.lat}</p></div>
+     <div class="label"><div class="fam"><small>${x.fam}</small><strong>${x.famv} · Rosaceae</strong></div>
+       <div class="row"><div><small>${x.h}</small><strong>${t.h} ${x.m}</strong></div><div><small>${x.b}</small><strong>${t.bloom[k]}</strong></div><div><small>${x.r}</small><strong>${t.harvest[k]}</strong></div></div></div>
+     <div class="pics"><figure><img src="${t.img}" alt="${t.name[k]}"><figcaption>${x.tree}</figcaption></figure><figure><img src="${t.fruit}" alt="${t.name[k]}"><figcaption>${x.fruit}</figcaption></figure></div>
+     <div class="text">${t.text[k].map(s=>`<p>${s}</p>`).join("")}</div>
+     </section>`}).join("")}</div>
+  <div class="dots" aria-hidden="true">${LANGS.map(()=>"<span></span>").join("")}</div>
+  <nav class="next"><a href="#${prev.id}">← ${prev.name.hy}</a><a class="r" href="#${nxt.id}">${nxt.name.hy} →</a></nav>`;
+  const sl=document.getElementById("sl"),btn=[...app.querySelectorAll(".tabs button")],dots=[...app.querySelectorAll(".dots span")];
+  const mark=i=>{btn.forEach((b,j)=>{b.classList.toggle("on",i===j);b.setAttribute("aria-selected",i===j)});dots.forEach((d,j)=>d.classList.toggle("on",i===j))};
+  btn.forEach(b=>b.onclick=()=>sl.scrollTo({left:sl.clientWidth*b.dataset.i,behavior:"smooth"}));
+  sl.addEventListener("scroll",()=>mark(Math.round(sl.scrollLeft/sl.clientWidth)),{passive:true});
+  mark(0);scrollTo(0,0);
+}
+function route(){const t=TREES.find(x=>x.id===location.hash.slice(1));t?tree(t):home()}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
